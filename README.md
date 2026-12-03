@@ -10,7 +10,7 @@ A content-based movie recommender that finds films with similar genres using **T
 - Uses sparse TF-IDF features and computes one similarity row at a time to keep memory use practical
 
 ## Dataset
-This project uses the MovieLens `movies.csv` file (columns: `movieId`, `title`, and `genres`). The source archive includes the dataset with 9,742 movie records. Keep `movies.csv` in the same folder as `movie_recommendation.py`, or provide its path with `--data`.
+This project expects the MovieLens `movies.csv` file (columns: `movieId`, `title`, and `genres`). The original ZIP contains a 9,742-row dataset, but the CSV has not yet been added to this GitHub repository. Upload `movies.csv` from the original project ZIP into the repository root before running the app. Alternatively, keep it elsewhere and provide its path with `--data`.
 
 ## Setup
 1. Install Python 3.9 or newer.
