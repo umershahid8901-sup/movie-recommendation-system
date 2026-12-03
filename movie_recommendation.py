@@ -18,10 +18,10 @@ class MovieRecommender:
             raise ValueError(f"Dataset is missing required columns: {', '.join(sorted(missing))}")
         self.movies = self.movies.dropna(subset=["title", "genres"]).copy()
         self.movies["title"] = self.movies["title"].astype(str).str.strip()
-        self.movies["genres"] = self.movies["genres"].astype(str).str.replace("|", " ", regex=False)
+        self.movies["genres"] = self.movies["genres"].astype(str)
         self.movies = self.movies[self.movies["title"] != ""].reset_index(drop=True)
         self.vectorizer = TfidfVectorizer(token_pattern=r"(?u)\\b\\w+\\b")
-        self.genre_matrix = self.vectorizer.fit_transform(self.movies["genres"])
+        self.genre_matrix = self.vectorizer.fit_transform(self.movies["genres"].str.replace("|", " ", regex=False))
 
     def recommend(self, title, limit=10):
         matches = self.movies.index[self.movies["title"].str.casefold() == title.strip().casefold()].tolist()
